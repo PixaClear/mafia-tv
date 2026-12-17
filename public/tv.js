@@ -32,9 +32,40 @@
       .join(' ');
   }
 
+  const PLAYER_AVATARS = {
+    'ali younes': '/avatars/ali-younes.jpg',
+  };
+
+  function getInitials(name) {
+    return formatPlayerName(name)
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w.charAt(0).toUpperCase())
+      .join('');
+  }
+
+  function createAvatarEl(seat) {
+    const formatted = formatPlayerName(seat.name);
+    const url = seat.avatar || PLAYER_AVATARS[formatted.toLowerCase()];
+    if (url) {
+      const img = document.createElement('img');
+      img.className = 'seat-avatar';
+      img.src = url;
+      img.alt = formatted;
+      return img;
+    }
+    const initials = document.createElement('div');
+    initials.className = 'seat-avatar seat-initials';
+    initials.textContent = getInitials(formatted) || '?';
+    return initials;
+  }
+
   function createSeatCard(seat, version) {
     const card = document.createElement('article');
     card.className = 'seat-card' + (seat.alive ? '' : ' is-out');
+
+    const avatar = createAvatarEl(seat);
 
     const name = document.createElement('div');
     name.className = 'seat-name';
@@ -44,6 +75,7 @@
     status.className = 'seat-status';
     status.textContent = seat.alive ? 'ALIVE' : 'ELIMINATED';
 
+    card.appendChild(avatar);
     card.appendChild(name);
     card.appendChild(status);
 

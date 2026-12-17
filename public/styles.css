@@ -324,6 +324,33 @@ body.tv-body {
   color: #f87171;
 }
 
+.seat-avatar {
+  width: 44px;
+  height: 44px;
+  width: clamp(32px, 3.6vw, 52px);
+  height: clamp(32px, 3.6vw, 52px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: #162038;
+  flex-shrink: 0;
+}
+
+.seat-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.seat-card.is-out .seat-avatar {
+  filter: grayscale(100%);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
 /* Center Known Info Card */
 .known-card {
   background: rgba(20, 28, 47, 0.9);
@@ -555,6 +582,12 @@ body.mod-body {
 
 .mod-board .seat-num {
   font-size: 0.62rem;
+}
+
+.mod-board .seat-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 0.6rem;
 }
 
 .mod-board .board-center {
