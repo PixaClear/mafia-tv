@@ -25,8 +25,13 @@
   const btnMoreOptions = document.getElementById('btnMoreOptions');
   const moreOptionsPanel = document.getElementById('moreOptionsPanel');
   const seatRoleGrid = document.getElementById('seatRoleGrid');
+  const btnEditName = document.getElementById('btnEditName');
   const btnStartSwap = document.getElementById('btnStartSwap');
   const btnRemoveSeat = document.getElementById('btnRemoveSeat');
+
+  const editNameDialog = document.getElementById('editNameDialog');
+  const editNameForm = document.getElementById('editNameForm');
+  const editPlayerNameInput = document.getElementById('editPlayerNameInput');
 
   const addPlayerDialog = document.getElementById('addPlayerDialog');
   const addPlayerForm = document.getElementById('addPlayerForm');
@@ -412,6 +417,36 @@
     const seats = state.seats.map((s, idx) => (idx === selectedSeatIndex ? { ...s, role } : s));
     seatDialog.close();
     pushUpdate({ seats });
+  });
+
+  btnEditName.addEventListener('click', () => {
+    const seat = (state?.seats || [])[selectedSeatIndex];
+    if (!seat) return;
+    editPlayerNameInput.value = formatPlayerName(seat.name);
+    seatDialog.close();
+    editNameDialog.showModal();
+    editPlayerNameInput.focus();
+    editPlayerNameInput.select();
+  });
+
+  editNameForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updatedName = formatPlayerName(editPlayerNameInput.value);
+    if (!updatedName || selectedSeatIndex === null) return;
+    const targetSeat = (state?.seats || [])[selectedSeatIndex];
+    if (!targetSeat) return;
+
+    const seats = state.seats.map((s, idx) =>
+      idx === selectedSeatIndex ? { ...s, name: updatedName } : s
+    );
+    editNameDialog.close();
+    await pushUpdate({ seats });
+
+    // Also update saved roster if this player is in it
+    await loadRoster();
+    if (roster.some((r) => r.id === targetSeat.id)) {
+      await saveRoster(roster.map((r) => (r.id === targetSeat.id ? { ...r, name: updatedName } : r)));
+    }
   });
 
   btnStartSwap.addEventListener('click', () => {

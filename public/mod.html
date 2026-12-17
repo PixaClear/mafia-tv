@@ -79,10 +79,25 @@
           <button type="button" data-role="leader">Village Leader</button>
           <button type="button" data-role="sniper" style="grid-column: 1 / -1;">Sniper</button>
         </div>
+        <button type="button" id="btnEditName">Edit Player Name</button>
         <button type="button" id="btnStartSwap">Swap Seat With Someone…</button>
         <button type="button" id="btnRemoveSeat" class="danger">Remove From Game</button>
       </div>
     </div>
+  </dialog>
+
+  <!-- Edit Player Name Dialog -->
+  <dialog id="editNameDialog">
+    <div class="dialog-head">
+      <h2>Edit Player Name</h2>
+      <button type="button" data-close="editNameDialog">✕</button>
+    </div>
+    <form id="editNameForm">
+      <div class="field-row">
+        <input type="text" id="editPlayerNameInput" placeholder="Player name" maxlength="28" required>
+      </div>
+      <button type="submit" class="primary" style="width: 100%;">Save Name</button>
+    </form>
   </dialog>
 
   <!-- Add Player Dialog -->
