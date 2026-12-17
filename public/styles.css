@@ -167,51 +167,54 @@ body.tv-body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: clamp(0.75rem, 1.5vw, 1.4rem);
-  gap: clamp(0.5rem, 1vw, 0.9rem);
+  padding: clamp(0.45rem, 1.4vmin, 1.25rem);
+  gap: clamp(0.35rem, 1vmin, 0.8rem);
 }
 
 .tv-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-shrink: 0;
 }
 
 .tv-title {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .tv-title h1 {
   margin: 0;
-  font-size: clamp(1.3rem, 2.3vw, 2.2rem);
+  font-size: clamp(1.05rem, 2.8vmin, 2rem);
   letter-spacing: 0.08em;
   color: var(--gold);
 }
 
 .tv-title span {
   color: var(--text-muted);
-  font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+  font-size: clamp(0.75rem, 1.4vmin, 1.05rem);
   font-weight: 600;
 }
 
 .tv-meta {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 /* Room Board Grid (shared geometry for U-shape & Full Square) */
 .room-board {
   flex: 1;
   min-height: 0;
+  min-width: 0;
   display: grid;
-  grid-template-columns: minmax(140px, 15vw) 1fr minmax(140px, 15vw);
-  grid-template-rows: auto 1fr auto;
-  gap: clamp(0.5rem, 1vw, 1rem);
+  grid-template-columns: minmax(96px, 14vw) minmax(0, 1fr) minmax(96px, 14vw);
+  grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  gap: clamp(0.35rem, 1vmin, 0.85rem);
   align-items: stretch;
 }
 
@@ -221,7 +224,9 @@ body.tv-body {
   display: flex;
   flex-direction: row-reverse;
   justify-content: center;
-  gap: clamp(0.45rem, 0.9vw, 0.9rem);
+  min-height: 0;
+  min-width: 0;
+  gap: clamp(0.3rem, 0.85vmin, 0.8rem);
 }
 
 .side-top:empty {
@@ -234,7 +239,9 @@ body.tv-body {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  gap: clamp(0.4rem, 0.8vh, 0.75rem);
+  min-height: 0;
+  min-width: 0;
+  gap: clamp(0.3rem, 0.85vmin, 0.7rem);
 }
 
 .side-right {
@@ -243,7 +250,9 @@ body.tv-body {
   display: flex;
   flex-direction: column-reverse;
   justify-content: space-evenly;
-  gap: clamp(0.4rem, 0.8vh, 0.75rem);
+  min-height: 0;
+  min-width: 0;
+  gap: clamp(0.3rem, 0.85vmin, 0.7rem);
 }
 
 .side-bottom {
@@ -252,7 +261,9 @@ body.tv-body {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  gap: clamp(0.45rem, 0.9vw, 0.9rem);
+  min-height: 0;
+  min-width: 0;
+  gap: clamp(0.3rem, 0.85vmin, 0.8rem);
 }
 
 .side-bottom:empty {
@@ -262,26 +273,30 @@ body.tv-body {
 .board-center {
   grid-column: 2;
   grid-row: 2;
+  min-height: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.75rem, 1.5vh, 1.25rem);
-  padding: 1rem;
+  gap: clamp(0.45rem, 1.4vmin, 1.1rem);
+  padding: clamp(0.35rem, 1vmin, 0.9rem);
   text-align: center;
 }
 
 .seat-card {
   background: rgba(34, 197, 94, 0.12);
   border: 2px solid rgba(34, 197, 94, 0.7);
-  border-radius: var(--radius);
-  padding: clamp(0.55rem, 1vw, 0.95rem);
+  border-radius: clamp(8px, 1.4vmin, 14px);
+  padding: clamp(0.28rem, 0.9vmin, 0.75rem) clamp(0.25rem, 0.7vmin, 0.65rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.32rem;
+  gap: clamp(0.14rem, 0.45vmin, 0.3rem);
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   box-shadow: 0 0 18px rgba(34, 197, 94, 0.12), var(--shadow);
   transition: opacity 0.25s ease, transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -305,19 +320,20 @@ body.tv-body {
 }
 
 .seat-name {
-  font-size: clamp(1rem, 1.6vw, 1.55rem);
+  font-size: clamp(0.72rem, 1.85vmin, 1.32rem);
   font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.12;
+  white-space: normal;
+  word-break: break-word;
+  text-align: center;
   max-width: 100%;
 }
 
 .seat-status {
-  font-size: clamp(0.7rem, 0.9vw, 0.84rem);
+  font-size: clamp(0.55rem, 1.05vmin, 0.78rem);
   font-weight: 800;
   color: #4ade80;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .seat-card.is-out .seat-status {
@@ -325,13 +341,13 @@ body.tv-body {
 }
 
 .seat-avatar {
-  width: 56px;
-  height: 56px;
-  width: clamp(42px, 4.8vw, 68px);
-  height: clamp(42px, 4.8vw, 68px);
+  width: 44px;
+  height: 44px;
+  width: clamp(26px, 5vmin, 56px);
+  height: clamp(26px, 5vmin, 56px);
   border-radius: 50%;
   object-fit: cover;
-  border: 2.5px solid rgba(34, 197, 94, 0.75);
+  border: 2px solid rgba(34, 197, 94, 0.75);
   background: #162038;
   flex-shrink: 0;
 }
@@ -340,7 +356,7 @@ body.tv-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-size: clamp(0.65rem, 1.35vmin, 1rem);
   font-weight: 800;
   color: var(--gold);
   letter-spacing: 0.04em;
@@ -356,25 +372,27 @@ body.tv-body {
   background: rgba(20, 28, 47, 0.9);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: clamp(1rem, 2vw, 1.75rem) clamp(1.25rem, 2.5vw, 2.5rem);
-  min-width: min(440px, 100%);
+  padding: clamp(0.65rem, 2vmin, 1.5rem) clamp(0.85rem, 2.8vmin, 2.2rem);
+  min-width: 0;
+  max-width: 100%;
   box-shadow: var(--shadow);
 }
 
 .known-title {
-  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  font-size: clamp(0.7rem, 1.3vmin, 1rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 0 0 0.75rem;
+  margin: 0 0 clamp(0.35rem, 1vmin, 0.75rem);
 }
 
 .known-counts {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 1.8vmin, 1.4rem);
+  font-size: clamp(1.1rem, 3.2vmin, 2.4rem);
   font-weight: 900;
 }
 
@@ -387,19 +405,19 @@ body.tv-body {
 }
 
 .known-roles {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
+  margin-top: clamp(0.45rem, 1.2vmin, 0.9rem);
+  padding-top: clamp(0.45rem, 1.1vmin, 0.8rem);
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-size: clamp(0.9rem, 1.25vw, 1.15rem);
+  gap: clamp(0.2rem, 0.6vmin, 0.45rem);
+  font-size: clamp(0.72rem, 1.45vmin, 1.1rem);
   font-weight: 600;
 }
 
 .known-hidden-note {
-  margin-top: 0.75rem;
-  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  margin-top: 0.45rem;
+  font-size: clamp(0.7rem, 1.2vmin, 0.95rem);
   color: var(--text-muted);
 }
 
@@ -407,11 +425,11 @@ body.tv-body {
   background: rgba(239, 68, 68, 0.16);
   border: 1px solid rgba(239, 68, 68, 0.45);
   color: #fecaca;
-  padding: 0.65rem 1.25rem;
+  padding: clamp(0.4rem, 1vmin, 0.65rem) clamp(0.7rem, 1.8vmin, 1.2rem);
   border-radius: 12px;
-  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  font-size: clamp(0.75rem, 1.4vmin, 1.1rem);
   font-weight: 700;
-  max-width: 90%;
+  max-width: 95%;
 }
 
 .event-banner.is-revive {
