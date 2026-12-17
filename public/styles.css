@@ -212,7 +212,7 @@ body.tv-body {
   min-height: 0;
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(96px, 14vw) minmax(0, 1fr) minmax(96px, 14vw);
+  grid-template-columns: minmax(115px, 19vw) minmax(0, 1fr) minmax(115px, 19vw);
   grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   gap: clamp(0.35rem, 1vmin, 0.85rem);
   align-items: stretch;
@@ -304,7 +304,7 @@ body.tv-body {
 .side-top .seat-card,
 .side-bottom .seat-card {
   flex: 1 1 0;
-  max-width: 210px;
+  max-width: 280px;
 }
 
 .side-left .seat-card,
@@ -320,7 +320,7 @@ body.tv-body {
 }
 
 .seat-name {
-  font-size: clamp(0.68rem, 1.65vmin, 1.25rem);
+  font-size: clamp(0.82rem, 2.3vmin, 2.05rem);
   font-weight: 800;
   line-height: 1.1;
   white-space: normal;
@@ -330,7 +330,7 @@ body.tv-body {
 }
 
 .seat-status {
-  font-size: clamp(0.5rem, 0.95vh, 0.75rem);
+  font-size: clamp(0.58rem, 1.25vmin, 1.1rem);
   font-weight: 800;
   color: #4ade80;
   letter-spacing: 0.06em;
@@ -341,13 +341,13 @@ body.tv-body {
 }
 
 .seat-avatar {
-  width: 36px;
-  height: 36px;
-  width: clamp(22px, 4.2vh, 52px);
-  height: clamp(22px, 4.2vh, 52px);
+  width: 48px;
+  height: 48px;
+  width: clamp(32px, 5.8vh, 92px);
+  height: clamp(32px, 5.8vh, 92px);
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(34, 197, 94, 0.75);
+  border: 2.5px solid rgba(34, 197, 94, 0.75);
   background: #162038;
   flex-shrink: 0;
 }
@@ -356,7 +356,7 @@ body.tv-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(0.65rem, 1.35vmin, 1rem);
+  font-size: clamp(0.8rem, 2vmin, 1.85rem);
   font-weight: 800;
   color: var(--gold);
   letter-spacing: 0.04em;
