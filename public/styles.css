@@ -499,9 +499,10 @@ body.mod-body {
 }
 
 .mod-board .seat-card {
-  padding: 0.45rem 0.35rem;
+  padding: 0.32rem 0.22rem;
   cursor: grab;
-  min-width: 72px;
+  min-width: 58px;
+  gap: 0.18rem;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -533,11 +534,27 @@ body.mod-body {
 }
 
 .mod-board .seat-name {
-  font-size: 0.84rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+  text-align: center;
+}
+
+.mod-board .seat-status {
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+}
+
+.mod-board .role-badge {
+  font-size: 0.56rem;
+  padding: 0.1rem 0.35rem;
 }
 
 .mod-board .seat-num {
-  font-size: 0.68rem;
+  font-size: 0.62rem;
 }
 
 .mod-board .board-center {

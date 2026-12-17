@@ -53,6 +53,15 @@
     sniper: 'Sniper',
   };
 
+  function formatPlayerName(name) {
+    return String(name || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  }
+
   let state = null;
   let roster = [];
   let selectedSeatIndex = null;
@@ -229,7 +238,7 @@
 
     const name = document.createElement('div');
     name.className = 'seat-name';
-    name.textContent = seat.name;
+    name.textContent = formatPlayerName(seat.name);
 
     const status = document.createElement('div');
     status.className = 'seat-status';
@@ -475,7 +484,7 @@
 
   addPlayerForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = newPlayerName.value.trim();
+    const name = formatPlayerName(newPlayerName.value);
     if (!name) return;
     const id = `p_${Date.now()}`;
     const newSeat = {
@@ -509,7 +518,7 @@
       cb.checked = activeIds.has(player.id);
 
       const span = document.createElement('span');
-      span.textContent = player.name;
+      span.textContent = formatPlayerName(player.name);
 
       label.appendChild(cb);
       label.appendChild(span);
@@ -537,7 +546,7 @@
 
   addRosterForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = rosterNewName.value.trim();
+    const name = formatPlayerName(rosterNewName.value);
     if (!name) return;
     const next = [...roster, { id: `p_${Date.now()}`, name }];
     rosterNewName.value = '';

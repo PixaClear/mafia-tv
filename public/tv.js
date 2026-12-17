@@ -23,13 +23,22 @@
     sniper: 'Sniper',
   };
 
+  function formatPlayerName(name) {
+    return String(name || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  }
+
   function createSeatCard(seat, version) {
     const card = document.createElement('article');
     card.className = 'seat-card' + (seat.alive ? '' : ' is-out');
 
     const name = document.createElement('div');
     name.className = 'seat-name';
-    name.textContent = seat.name;
+    name.textContent = formatPlayerName(seat.name);
 
     const status = document.createElement('div');
     status.className = 'seat-status';
@@ -122,12 +131,13 @@
       const ev = room.lastEvent;
       eventBanner.hidden = false;
       eventBanner.className = 'event-banner' + (ev.action === 'revive' ? ' is-revive' : '');
+      const evName = formatPlayerName(ev.playerName);
       if (ev.action === 'revive') {
-        eventBanner.textContent = `${ev.playerName} is back in play`;
+        eventBanner.textContent = `${evName} is back in play`;
       } else if (isNew && ev.role) {
-        eventBanner.textContent = `${ev.playerName} was eliminated (${ROLE_LABELS[ev.role] || ev.role})`;
+        eventBanner.textContent = `${evName} was eliminated (${ROLE_LABELS[ev.role] || ev.role})`;
       } else {
-        eventBanner.textContent = `${ev.playerName} was eliminated`;
+        eventBanner.textContent = `${evName} was eliminated`;
       }
     } else {
       eventBanner.hidden = true;

@@ -1,21 +1,21 @@
 import { DurableObject } from "cloudflare:workers";
 
 const DEFAULT_ROSTER = [
-  { id: "p1", name: "Ali younes" },
-  { id: "p2", name: "abdlalahh" },
-  { id: "p3", name: "Hamza berro" },
-  { id: "p4", name: "ali berro" },
+  { id: "p1", name: "Ali Younes" },
+  { id: "p2", name: "Abdlalahh" },
+  { id: "p3", name: "Hamza Berro" },
+  { id: "p4", name: "Ali Berro" },
   { id: "p5", name: "Ayman" },
-  { id: "p6", name: "hamza Dhaine" },
+  { id: "p6", name: "Hamza Dhaine" },
   { id: "p7", name: "Rashid" },
   { id: "p8", name: "Mahmoud" },
   { id: "p9", name: "Ahmad Ammar" },
-  { id: "p10", name: "hassan brahim" },
+  { id: "p10", name: "Hassan Brahim" },
   { id: "p11", name: "Nabil" },
   { id: "p12", name: "Hassan Saleme" },
   { id: "p13", name: "Kiki" },
   { id: "p14", name: "Ramze" },
-  { id: "p15", name: "Ali rida" },
+  { id: "p15", name: "Ali Rida" },
 ];
 
 const DEFAULT_ROLES = [
