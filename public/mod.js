@@ -40,6 +40,10 @@
   const rosterListEl = document.getElementById('rosterList');
 
   const resetDialog = document.getElementById('resetDialog');
+  const versionDialog = document.getElementById('versionDialog');
+  const versionDialogMsg = document.getElementById('versionDialogMsg');
+  const btnConfirmVersionSwitch = document.getElementById('btnConfirmVersionSwitch');
+  let pendingVersion = null;
 
   const ROLE_LABELS = {
     villager: 'Villager',
@@ -419,8 +423,33 @@
   });
 
   // Top controls
-  btnVersionNew.addEventListener('click', () => pushUpdate({ version: 'new' }));
-  btnVersionOld.addEventListener('click', () => pushUpdate({ version: 'old' }));
+  function requestVersionSwitch(nextVersion) {
+    if (!state || state.version === nextVersion) return;
+    pendingVersion = nextVersion;
+    const label = nextVersion === 'new' ? 'New Version (Reveal Roles)' : 'Old Version (Hidden Roles)';
+    versionDialogMsg.textContent = `Are you sure you want to restart the game and switch to ${label}? Everything will be reset.`;
+    versionDialog.showModal();
+  }
+
+  btnVersionNew.addEventListener('click', () => requestVersionSwitch('new'));
+  btnVersionOld.addEventListener('click', () => requestVersionSwitch('old'));
+
+  btnConfirmVersionSwitch.addEventListener('click', () => {
+    if (!pendingVersion || !state) return;
+    const nextSeats = (state.seats || []).map((s) => ({
+      ...s,
+      alive: true,
+      eliminatedAt: null,
+    }));
+    const targetVersion = pendingVersion;
+    pendingVersion = null;
+    versionDialog.close();
+    pushUpdate({
+      version: targetVersion,
+      seats: nextSeats,
+      lastEvent: null,
+    });
+  });
   btnLayoutU.addEventListener('click', () => {
     pushUpdate({ layout: { ...state.layout, type: 'u-shape' } });
   });

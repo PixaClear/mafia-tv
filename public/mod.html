@@ -147,6 +147,21 @@
     </div>
   </dialog>
 
+  <!-- Switch Version Warning Dialog -->
+  <dialog id="versionDialog">
+    <div class="dialog-head">
+      <h2>Switch Game Version?</h2>
+      <button type="button" data-close="versionDialog">✕</button>
+    </div>
+    <p id="versionDialogMsg" style="margin: 0 0 1rem; color: var(--text-muted); line-height: 1.45;">
+      Are you sure you want to restart the game and switch versions? Everything will be reset.
+    </p>
+    <div class="dialog-actions">
+      <button type="button" class="danger" id="btnConfirmVersionSwitch">Yes, Reset &amp; Switch</button>
+      <button type="button" data-close="versionDialog">Cancel</button>
+    </div>
+  </dialog>
+
   <script src="/mod.js"></script>
 </body>
 </html>
