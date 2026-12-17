@@ -1,0 +1,15 @@
+name = "mafia-tv"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "MAFIA_ROOM"
+class_name = "MafiaRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MafiaRoom"]

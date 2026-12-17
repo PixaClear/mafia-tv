@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mafia TV &amp; Moderator</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="launcher">
+    <section class="launcher-card">
+      <h1>MAFIA ROOM</h1>
+      <p style="color: var(--text-muted); margin-top: 0;">
+        Open the TV Board on your TV browser and the Moderator Controller on your phone.
+      </p>
+
+      <div class="launcher-links">
+        <a href="/tv" class="primary-link">Open TV Display (/tv)</a>
+        <a href="/mod">Open Moderator Controller (/mod)</a>
+      </div>
+
+      <div class="url-box" id="networkInfo">Loading Wi-Fi URLs...</div>
+    </section>
+  </main>
+
+  <script>
+    fetch('/api/info')
+      .then((r) => r.json())
+      .then((info) => {
+        const box = document.getElementById('networkInfo');
+        box.textContent = `TV: ${info.tvUrl}  |  Phone: ${info.modUrl}  |  Room #${info.activeCode}`;
+      })
+      .catch(() => {
+        document.getElementById('networkInfo').textContent = 'Ready on this device.';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mafia — Moderator</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="mod-body">
+  <header class="mod-header">
+    <h1>MODERATOR · ROOM VIEW</h1>
+    <div style="display: flex; gap: 0.4rem; align-items: center;">
+      <span class="pill" id="modRoomBadge">Room #4082</span>
+      <span class="pill live" id="modConnBadge">TV LIVE</span>
+    </div>
+  </header>
+
+  <section class="control-strip" aria-label="Game rules and layout controls">
+    <div class="segmented" role="group" aria-label="Game version">
+      <button type="button" id="btnVersionNew" class="active">New Version (Reveal)</button>
+      <button type="button" id="btnVersionOld">Old Version (Hidden)</button>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Seating layout">
+      <button type="button" id="btnLayoutU" class="active">U-Shape</button>
+      <button type="button" id="btnLayoutSquare">Full Square</button>
+    </div>
+
+    <div class="layout-counters" id="layoutCounters"></div>
+  </section>
+
+  <main class="mod-board" id="modBoard" aria-label="Room seating map">
+    <section class="side-top" id="modSideTop"></section>
+    <section class="side-left" id="modSideLeft"></section>
+
+    <section class="board-center">
+      <div class="mod-center-stats">
+        <span class="count-alive" id="modAlive">0</span> ALIVE ·
+        <span class="count-out" id="modOut">0</span> OUT
+      </div>
+      <div class="mod-center-hint" id="modHint">
+        Tap a seat to Eliminate, Revive, Change Role, or Swap
+      </div>
+      <button type="button" id="btnCancelSwap" hidden style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">
+        Cancel Swap
+      </button>
+    </section>
+
+    <section class="side-right" id="modSideRight"></section>
+    <section class="side-bottom" id="modSideBottom"></section>
+  </main>
+
+  <nav class="mod-bottom-bar" aria-label="Moderator actions">
+    <button type="button" class="primary" id="btnAddPlayer">+ Add Player</button>
+    <button type="button" id="btnRoster">Saved Roster</button>
+    <button type="button" class="danger" id="btnReset">Reset Game</button>
+  </nav>
+
+  <!-- Seat Action Dialog -->
+  <dialog id="seatDialog">
+    <div class="dialog-head">
+      <h2 id="seatDialogTitle">Alex</h2>
+      <button type="button" data-close="seatDialog">✕</button>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="btnToggleAlive" class="danger" style="padding: 0.85rem; font-size: 1rem;">Eliminate</button>
+      <button type="button" id="btnMoreOptions" aria-expanded="false">More Options ▾</button>
+
+      <div id="moreOptionsPanel" class="dialog-actions" hidden style="padding-top: 0.35rem; border-top: 1px solid var(--border);">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Role (Moderator Only):</div>
+        <div class="role-grid" id="seatRoleGrid">
+          <button type="button" data-role="villager">Villager</button>
+          <button type="button" data-role="mafia">Mafia</button>
+          <button type="button" data-role="nurse">Nurse</button>
+          <button type="button" data-role="leader">Village Leader</button>
+          <button type="button" data-role="sniper" style="grid-column: 1 / -1;">Sniper</button>
+        </div>
+        <button type="button" id="btnStartSwap">Swap Seat With Someone…</button>
+        <button type="button" id="btnRemoveSeat" class="danger">Remove From Game</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Player Dialog -->
+  <dialog id="addPlayerDialog">
+    <div class="dialog-head">
+      <h2>Add Player on the Spot</h2>
+      <button type="button" data-close="addPlayerDialog">✕</button>
+    </div>
+    <form id="addPlayerForm">
+      <div class="field-row">
+        <input type="text" id="newPlayerName" placeholder="Player name (e.g. Tariq)" maxlength="28" required>
+      </div>
+      <div class="field-row">
+        <select id="newPlayerRole" style="flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem;">
+          <option value="villager">Villager</option>
+          <option value="mafia">Mafia</option>
+          <option value="nurse">Nurse</option>
+          <option value="leader">Village Leader</option>
+          <option value="sniper">Sniper</option>
+        </select>
+      </div>
+      <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; font-size: 0.9rem;">
+        <input type="checkbox" id="saveToRosterCheck" checked>
+        Also save to regular Roster for future nights
+      </label>
+      <button type="submit" class="primary" style="width: 100%;">Add to Room</button>
+    </form>
+  </dialog>
+
+  <!-- Saved Roster Dialog -->
+  <dialog id="rosterDialog">
+    <div class="dialog-head">
+      <h2>Saved Player Roster</h2>
+      <button type="button" data-close="rosterDialog">✕</button>
+    </div>
+
+    <form id="addRosterForm" class="field-row">
+      <input type="text" id="rosterNewName" placeholder="Add regular player..." maxlength="28" required>
+      <button type="submit" class="primary">Save</button>
+    </form>
+
+    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.45rem;">
+      Check who is playing tonight, then apply to seats:
+    </div>
+    <div class="roster-list" id="rosterList"></div>
+
+    <div class="dialog-actions">
+      <button type="button" class="primary" id="btnApplyRoster">Use Selected Players in Room</button>
+      <button type="button" id="btnDealRoles">Deal Random Roles (3 Mafia, Nurse, Leader, Sniper)</button>
+    </div>
+  </dialog>
+
+  <!-- Reset Game Dialog -->
+  <dialog id="resetDialog">
+    <div class="dialog-head">
+      <h2>Reset Game</h2>
+      <button type="button" data-close="resetDialog">✕</button>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="success" id="btnReviveAll">Revive Everyone (Keep Current Roles)</button>
+      <button type="button" class="primary" id="btnReviveAndShuffle">Revive Everyone &amp; Shuffle Roles</button>
+    </div>
+  </dialog>
+
+  <script src="/mod.js"></script>
+</body>
+</html>

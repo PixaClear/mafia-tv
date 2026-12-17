@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mafia — TV Display</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="tv-body">
+  <header class="tv-header">
+    <div class="tv-title">
+      <h1>MAFIA</h1>
+      <span id="versionLabel">New Version · Roles Revealed</span>
+    </div>
+    <div class="tv-meta">
+      <span class="pill" id="roomBadge">Room #4082</span>
+      <span class="pill live" id="connBadge">LIVE</span>
+    </div>
+  </header>
+
+  <main class="room-board" id="roomBoard" aria-live="polite">
+    <section class="side-top" id="sideTop" aria-label="Top seats"></section>
+    <section class="side-left" id="sideLeft" aria-label="Left seats"></section>
+
+    <section class="board-center" aria-label="Known game status">
+      <div class="known-card">
+        <h2 class="known-title">Known Info</h2>
+        <div class="known-counts">
+          <span class="count-alive" id="aliveCount">0 ALIVE</span>
+          <span style="color: var(--text-muted);">·</span>
+          <span class="count-out" id="outCount">0 OUT</span>
+        </div>
+        <div class="known-roles" id="knownRoles"></div>
+      </div>
+      <div class="event-banner" id="eventBanner" hidden></div>
+    </section>
+
+    <section class="side-right" id="sideRight" aria-label="Right seats"></section>
+    <section class="side-bottom" id="sideBottom" aria-label="Bottom seats"></section>
+  </main>
+
+  <script src="/tv.js"></script>
+</body>
+</html>
